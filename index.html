@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fingora</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%238E78E6'%3E♪%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Mainkan nada dengan gerakan jari lewat webcam. Semua diproses di browser kamu.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Kamera full-screen -->
+  <div class="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+
+  <!-- Layar awal -->
+  <section id="intro" class="intro">
+    <span class="float f1" aria-hidden="true">♪</span>
+    <span class="float f2" aria-hidden="true">♫</span>
+    <span class="float f3" aria-hidden="true">♩</span>
+    <span class="float f4" aria-hidden="true">♬</span>
+    <span class="float f5" aria-hidden="true">♪</span>
+
+    <div class="card">
+      <h1>Fingora</h1>
+      <p class="tagline">Move Your Fingers, Make Music.</p>
+      <button id="startBtn" class="btn" type="button">Mulai</button>
+      <button id="introHelp" class="link-btn" type="button">Lihat cara main</button>
+      <p id="status" role="status"></p>
+      <p class="privacy">🔒 Video kamera hanya diproses di browser kamu dan tidak dikirim ke server mana pun.</p>
+      <p class="credit">Dibuat dengan ♪ oleh <strong>najma</strong> · © 2026 Fingora</p>
+    </div>
+  </section>
+
+  <!-- Bar atas (tampil saat kamera aktif) -->
+  <header id="topbar" class="topbar" hidden>
+    <span class="logo">Fingora <span class="glow-sym" aria-hidden="true">♪</span></span>
+    <span id="pill" class="pill">Memuat model tangan…</span>
+    <div class="actions">
+      <button id="helpBtn" class="icon-btn" type="button" aria-label="Cara main" aria-expanded="false" aria-controls="guide">?</button>
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Bisukan suara" aria-pressed="false">🔊</button>
+      <button id="stopBtn" class="btn small" type="button">Berhenti</button>
+    </div>
+  </header>
+
+  <!-- Panel nada melayang -->
+  <nav id="notes" class="notes" aria-label="Daftar nada" hidden>
+    <ul id="noteList"></ul>
+  </nav>
+
+  <div id="nowPlaying" class="now" aria-hidden="true"></div>
+
+    <!-- Panduan cara main -->
+    <section id="guide" class="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="guide-card">
+        <h2 id="guideTitle">Cara main Fingora</h2>
+  
+        <h3>Tangan kanan</h3>
+        <ul class="gl">
+          <li><span>1 jari</span><b>Do</b></li>
+          <li><span>2 jari</span><b>Re</b></li>
+          <li><span>3 jari</span><b>Mi</b></li>
+          <li><span>4 jari</span><b>Fa</b></li>
+          <li><span>5 jari (telapak terbuka)</span><b>Sol</b></li>
+        </ul>
+  
+        <h3>Tangan kiri</h3>
+        <ul class="gl">
+          <li><span>Jempol saja</span><b>La</b></li>
+          <li><span>Jempol + telunjuk</span><b>Si</b></li>
+          <li><span>Jempol + telunjuk + tengah</span><b>Do’</b></li>
+        </ul>
+  
+        <h3>Tips</h3>
+        <ul class="tips">
+          <li>Pakai ruangan yang cukup terang, telapak tangan menghadap kamera.</li>
+          <li>Jaga jarak sekitar 30–60 cm dari kamera.</li>
+          <li>Nada berbunyi sekali saat gesture berubah. Untuk mengulang nada yang sama, turunkan atau kepalkan tangan sebentar.</li>
+          <li>Kalau dua tangan membuat gesture sekaligus, tangan kanan yang dibaca.</li>
+        </ul>
+
+        <h3>Tentang</h3>
+        <p class="about">
+          Fingora dibuat oleh <strong>najma</strong>. Deteksi tangan memakai
+          <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker" target="_blank" rel="noopener noreferrer">MediaPipe Hand Landmarker</a>
+          (Google, lisensi Apache 2.0). Suara dibuat langsung di browser dengan Web Audio API.
+          Video kamera tidak pernah dikirim ke server.
+        </p>
+  
+        <button id="guideClose" class="btn" type="button">Mengerti</button>
+      </div>
+    </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
